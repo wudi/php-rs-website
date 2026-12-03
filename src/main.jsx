@@ -12,8 +12,8 @@ import { Terminal } from "./Terminal";
 const repository = "https://github.com/wudi/php-rs";
 
 const stages = [
-  { Icon: BracketsCurlyIcon, title: "Lexer & parser", detail: "A byte-accurate lexer tokenizes PHP source. A parser built from Zend’s grammar turns those tokens into a syntax tree." },
-  { Icon: TreeStructureIcon, title: "Bytecode compiler", detail: "The compiler turns the syntax tree into Zend-style opcode arrays while preserving PHP’s evaluation order." },
+  { Icon: BracketsCurlyIcon, title: "Lexer & parser", detail: "A byte-accurate lexer tokenizes PHP source. The parser uses PHP’s grammar to turn those tokens into a syntax tree." },
+  { Icon: TreeStructureIcon, title: "Bytecode compiler", detail: "The compiler turns the syntax tree into bytecode while preserving PHP’s evaluation order." },
   { Icon: CpuIcon, title: "Virtual machine", detail: "The Rust VM executes the opcodes and supplies PHP values, call frames, and built-in functions." },
 ];
 

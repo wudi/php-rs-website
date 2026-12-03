@@ -1,0 +1,33 @@
+{
+  "name": "php-rs-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@bjorn3/browser_wasi_shim": "0.4.2",
+    "@cloudflare/kumo": "2.19.1",
+    "@fontsource-variable/geist": "^5.2.0",
+    "@fontsource-variable/geist-mono": "^5.2.0",
+    "@phosphor-icons/react": "2.1.10",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1",
+    "wrangler": "^4.170.0"
+  },
+  "overrides": {
+    "miniflare": {
+      "ws": "^8.23.1"
+    }
+  }
+}

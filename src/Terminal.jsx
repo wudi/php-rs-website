@@ -155,7 +155,7 @@ export function Terminal({ inputRef }) {
 
   return (
     <section className="playground" id="playground" aria-labelledby="terminal-title">
-      <div className="terminal" data-mode="dark">
+      <div className="terminal">
         <div className="terminal-head">
           <h2 id="terminal-title">
             <TerminalWindowIcon size={18} aria-hidden="true" />

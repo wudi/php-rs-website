@@ -102,4 +102,11 @@ function App() {
   );
 }
 
+const colorPreference = window.matchMedia("(prefers-color-scheme: dark)");
+function syncColorMode({ matches }) {
+  document.documentElement.dataset.mode = matches ? "dark" : "light";
+}
+syncColorMode(colorPreference);
+colorPreference.addEventListener("change", syncColorMode);
+
 createRoot(document.getElementById("root")).render(<App />);

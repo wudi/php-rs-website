@@ -6,6 +6,11 @@
   --mono: "Geist Mono Variable", ui-monospace, monospace;
 }
 
+:root:not([data-mode]) {
+  color-scheme: light dark;
+  background: Canvas;
+}
+
 body { margin: 0; }
 #root { isolation: isolate; }
 a { color: inherit; text-decoration: none; }

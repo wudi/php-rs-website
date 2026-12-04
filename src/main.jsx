@@ -3,14 +3,14 @@ import { createRoot } from "react-dom/client";
 import { Badge } from "@cloudflare/kumo/components/badge";
 import { LinkButton } from "@cloudflare/kumo/components/button";
 import { Select } from "@cloudflare/kumo/components/select";
-import { BracketsCurlyIcon, CodeIcon, CpuIcon, GithubLogoIcon, GlobeIcon, TerminalWindowIcon, TreeStructureIcon, BookOpenIcon } from "@phosphor-icons/react";
+import { BracketsCurlyIcon, CodeIcon, CpuIcon, GithubLogoIcon, GlobeIcon, TreeStructureIcon, BookOpenIcon } from "@phosphor-icons/react";
 import "@cloudflare/kumo/styles/standalone";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "./site.css";
 import { defaultExtensions, optionalExtensions } from "./extensions";
 import { browserLanguage, languageNames, readLanguagePreference, saveLanguagePreference, translations } from "./i18n";
-import { Terminal } from "./Terminal";
+import { Playground } from "./Playground";
 
 const repository = "https://github.com/wudi/php-rs";
 
@@ -40,7 +40,7 @@ function App() {
   const [preference, setPreference] = useState(readLanguagePreference);
   const [detected, setDetected] = useState(browserLanguage);
   const locale = preference === "auto" ? detected : preference;
-  const { site, terminal } = translations[locale];
+  const { site, playground } = translations[locale];
 
   useLayoutEffect(() => {
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
@@ -103,12 +103,12 @@ function App() {
               <h1>{site.heading[0]}<br />{site.heading[1]}<em>Rust</em>{site.heading[2]}</h1>
               <p>{site.intro}</p>
               <div className="hero-actions">
-                <LinkButton className="hero-button" variant="ghost" size="lg" icon={TerminalWindowIcon} href="#playground"
-                  onClick={() => inputRef.current.focus({ preventScroll: true })}>{site.tryTerminal}</LinkButton>
+                <LinkButton className="hero-button" variant="ghost" size="lg" icon={CodeIcon} href="#playground"
+                  onClick={() => inputRef.current?.focus()}>{site.tryPlayground}</LinkButton>
                 <LinkButton variant="secondary" size="lg" icon={BookOpenIcon} href="#docs">{site.readDocs}</LinkButton>
               </div>
             </div>
-            <Terminal inputRef={inputRef} locale={locale} copy={terminal} />
+            <Playground inputRef={inputRef} locale={locale} copy={playground} />
           </div>
         </div>
 
@@ -148,11 +148,11 @@ function App() {
         <section className="docs site-width" id="docs" aria-labelledby="docs-title">
           <div>
             <h2 id="docs-title">{site.docs}</h2>
-            <p><InlineCode message={site.docsText} code="php-rs -r" /></p>
+            <p>{site.docsText}</p>
             <a className="text-link" href={`${repository}#build`}>{site.nativeBuild}</a>
           </div>
           <div className="docs-notes">
-            <pre><code>{"php-rs -r 'echo PHP_VERSION, PHP_EOL;'"}</code></pre>
+            <pre><code>php-rs hello.php</code></pre>
             <p>{site.browserLimits}</p>
           </div>
         </section>

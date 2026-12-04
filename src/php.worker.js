@@ -1,4 +1,4 @@
-import { ConsoleStdout, File, OpenFile, WASI } from "@bjorn3/browser_wasi_shim";
+import { ConsoleStdout, File, OpenFile, PreopenDirectory, WASI } from "@bjorn3/browser_wasi_shim";
 
 const runtimeUrl = "/runtime/php-rs-v0.1.0-exp.1.wasm.gz";
 const outputLimit = 32 * 1024;
@@ -9,13 +9,17 @@ async function loadRuntime() {
   if (!response.ok || !response.body) {
     throw new Error(`Unable to download the WASM runtime (HTTP ${response.status}).`);
   }
+  if (response.headers.get("Content-Type")?.split(";", 1)[0] === "application/wasm") {
+    // Some static servers send the asset as WASM with HTTP gzip encoding.
+    return WebAssembly.compileStreaming(response);
+  }
   const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
   return WebAssembly.compileStreaming(
     new Response(stream, { headers: { "Content-Type": "application/wasm" } }),
   );
 }
 
-async function run({ args, stdin = "" }) {
+async function run({ filename, source }) {
   const chunks = [];
   let remaining = outputLimit;
   let truncated = false;
@@ -41,8 +45,14 @@ async function run({ args, stdin = "" }) {
     };
   });
 
-  const input = new OpenFile(new File(new TextEncoder().encode(stdin)));
-  const wasi = new WASI(["php-rs-wasi", ...args], [], [input, ...outputs.map(({ fd }) => fd)]);
+  const input = new OpenFile(new File([]));
+  const script = new File(new TextEncoder().encode(source), { readonly: true });
+  const directory = new PreopenDirectory("/playground", new Map([[filename, script]]));
+  const wasi = new WASI(
+    ["php-rs-wasi", "/playground/" + filename],
+    [],
+    [input, ...outputs.map(({ fd }) => fd), directory],
+  );
   const instance = await WebAssembly.instantiate(module, {
     wasi_snapshot_preview1: wasi.wasiImport,
   });
@@ -57,8 +67,8 @@ self.onmessage = async ({ data }) => {
     if (data.type === "load") {
       module = await loadRuntime();
       self.postMessage({ type: "ready" });
-    } else {
-      self.postMessage({ type: "result", ...await run(data.command) });
+    } else if (data.type === "run") {
+      self.postMessage({ type: "result", ...await run(data) });
     }
   } catch (error) {
     self.postMessage({ type: "error", message: error.message });

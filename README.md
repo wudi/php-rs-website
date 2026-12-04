@@ -1,8 +1,9 @@
 # php-rs website
 
 The php-rs project homepage uses React, Cloudflare Kumo UI, and Vite. Its
-interactive terminal runs the released php-rs WASI command in a browser
-Web Worker. Each command gets a fresh WebAssembly instance.
+Playground uses CodeMirror for PHP syntax highlighting and runs the released
+php-rs WASI binary in a browser Web Worker. Each run gets a fresh WebAssembly
+instance.
 
 ## Develop
 
@@ -13,11 +14,10 @@ npm ci
 npm run dev
 ```
 
-Enter PHP code directly, or use `php-rs -r 'echo 2 + 2;'`. Paste a full script
-beginning with `<?php` to run it through standard input. Enter submits the
-command, Shift+Enter adds a line break, and the up and down keys recall
-commands. Use `help` or `clear` at the prompt. Ctrl+C or the Stop button
-terminates the browser worker and reloads the runtime.
+Select a bundled `.php` example, edit its source, and click **Run** or press
+Ctrl+Enter (Command+Enter on macOS). Changes to each example are kept until the
+page reloads. The output pane shows stdout, stderr, and nonzero exit codes.
+Click **Stop** to terminate an active run and reload the runtime.
 
 ## Deploy to Cloudflare Workers
 

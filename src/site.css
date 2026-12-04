@@ -62,6 +62,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .brand-suffix { color: var(--text-color-kumo-link); }
 .header-inner nav {
   display: flex;
+  flex-wrap: wrap;
   gap: clamp(1rem, 3vw, 2.15rem);
   align-items: center;
   font-size: .875rem;
@@ -70,7 +71,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 .header-inner nav a, .footer-inner a { padding-block: .4rem; }
 .header-inner nav a:hover, .footer-inner a:hover { color: var(--text-color-kumo-link); }
-.github-button { justify-self: end; }
+.header-actions, .language-value { display: flex; align-items: center; gap: .5rem; }
+.header-actions { justify-self: end; }
+.language-value { white-space: nowrap; }
 
 .hero {
   border-bottom: 1px solid var(--color-kumo-hairline);
@@ -101,6 +104,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   letter-spacing: -.065em;
 }
 .hero h1 em { color: var(--color-kumo-brand); font-style: normal; }
+:root:is(:lang(zh), :lang(ja), :lang(ko)) .hero h1 { letter-spacing: -.025em; }
 .hero-copy > p {
   max-width: 33ch;
   margin: 0;
@@ -320,6 +324,9 @@ kbd {
 
 @media (max-width: 910px) {
   .site-width { width: min(100% - 3rem, 720px); }
+  .header-inner { grid-template-columns: 1fr auto; gap: .55rem; padding-block: .65rem; }
+  .header-inner nav { grid-row: 2; grid-column: 1 / -1; gap: .25rem clamp(.6rem, 4vw, 2rem); }
+  .header-actions { grid-row: 1; grid-column: 2; }
   .hero-grid { width: min(100% - 3rem, 720px); grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .hero-copy { padding-top: 0; }
   .hero h1 { font-size: clamp(3.2rem, 9vw, 5rem); }
@@ -327,12 +334,11 @@ kbd {
 }
 @media (max-width: 590px) {
   .site-width { width: min(100% - 2rem, 720px); }
-  .header-inner { grid-template-columns: 1fr 1fr; gap: .55rem; padding-block: .65rem; }
-  .header-inner nav { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: .45rem; font-size: .8125rem; }
+  .header-inner nav { justify-content: space-between; gap: .2rem .45rem; font-size: .8125rem; }
   .header-inner .brand { gap: .42rem; font-size: 1rem; }
   .header-inner .brand-mark { width: 30px; height: 30px; }
   .github-button span { display: none; }
-  .github-button { grid-row: 1; grid-column: 2; padding-inline: .42rem; }
+  .github-button { padding-inline: .42rem; }
   .examples button { min-height: 30px; }
   .hero h1 { font-size: clamp(2.5rem, 11vw, 4.2rem); }
   .hero-grid { width: min(100% - 2rem, 720px); padding-block: 2.5rem 2rem; }

@@ -1,17 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Button } from "@cloudflare/kumo/components/button";
 import { BroomIcon, PlayIcon, SquareIcon, TerminalWindowIcon } from "@phosphor-icons/react";
-import { exampleCommand, examples, help, parseCommand } from "./commands";
+import { commandUsage, exampleCommand, examples, formatHelp, parseCommand } from "./commands";
 
 const demo = exampleCommand(examples[0]);
-const statusLabels = {
-  loading: "Loading WASM",
-  ready: "WASM ready",
-  running: "Running",
-  error: "WASM unavailable",
-};
 
-export function Terminal({ inputRef }) {
+export function Terminal({ inputRef, locale, copy }) {
   const [status, setStatus] = useState("loading");
   const [entries, setEntries] = useState([{ command: demo }]);
   const [value, setValue] = useState("");
@@ -24,6 +18,7 @@ export function Terminal({ inputRef }) {
   const history = useRef([demo]);
   const historyIndex = useRef(1);
   const draft = useRef("");
+  const [runHintBefore, runHintAfter] = copy.enter.split("{key}");
 
   function finish(result) {
     busy.current = false;
@@ -37,25 +32,25 @@ export function Terminal({ inputRef }) {
     workerRef.current = null;
   }
 
-  function abort(message) {
+  function abort(messageKey) {
     closeWorker();
-    finish({ message });
+    finish({ messageKey });
     boot();
   }
 
   function run(command) {
     setStatus("running");
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => abort("Execution stopped after 8 seconds."), 8_000);
+    timer.current = setTimeout(() => abort("timeout"), 8_000);
     workerRef.current.postMessage({ type: "run", command });
   }
 
   function boot() {
     setStatus("loading");
-    const onFailure = (message) => {
+    const onFailure = (messageKey, message) => {
       closeWorker();
-      if (pending.current) finish({ message });
-      else setEntries((lines) => [...lines.slice(-39), { message }]);
+      if (pending.current) finish({ messageKey, message });
+      else setEntries((lines) => [...lines.slice(-39), { messageKey, message }]);
       setStatus("error");
     };
 
@@ -77,14 +72,14 @@ export function Terminal({ inputRef }) {
           finish({ message: data.message });
           setStatus("ready");
         } else {
-          onFailure(data.message || "Could not load the WASM runtime.");
+          onFailure("loadFailed", data.message);
         }
       };
-      worker.onerror = (event) => onFailure(event.message || "Could not start the Web Worker.");
-      timer.current = setTimeout(() => onFailure("The runtime download timed out."), 30_000);
+      worker.onerror = (event) => onFailure("workerFailed", event.message);
+      timer.current = setTimeout(() => onFailure("downloadTimeout"), 30_000);
       worker.postMessage({ type: "load" });
     } catch (error) {
-      onFailure(error.message);
+      onFailure("workerFailed", error.message);
     }
   }
 
@@ -115,7 +110,7 @@ export function Terminal({ inputRef }) {
     if (command === "clear") {
       clear();
     } else if (command === "help") {
-      setEntries((lines) => [...lines.slice(-39), { command, chunks: [{ stream: "stdout", text: help }] }]);
+      setEntries((lines) => [...lines.slice(-39), { command, showHelp: true }]);
     } else {
       try {
         const parsed = parseCommand(line);
@@ -124,7 +119,8 @@ export function Terminal({ inputRef }) {
         setEntries((lines) => [...lines.slice(-39), { command }]);
         run(parsed);
       } catch (error) {
-        setEntries((lines) => [...lines.slice(-39), { command, message: error.message }]);
+        const errorEntry = error.cause ? { messageKey: error.cause } : { message: error.message };
+        setEntries((lines) => [...lines.slice(-39), { command, ...errorEntry }]);
       }
     }
     inputRef.current.focus();
@@ -139,7 +135,7 @@ export function Terminal({ inputRef }) {
       && status === "running" && inputRef.current.selectionStart === inputRef.current.selectionEnd
       && !window.getSelection()?.toString()) {
       event.preventDefault();
-      abort("Execution stopped.");
+      abort("stopped");
     } else if (["ArrowUp", "ArrowDown"].includes(event.key)
       && !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey) {
       const { selectionStart, selectionEnd } = inputRef.current;
@@ -159,28 +155,30 @@ export function Terminal({ inputRef }) {
         <div className="terminal-head">
           <h2 id="terminal-title">
             <TerminalWindowIcon size={18} aria-hidden="true" />
-            Terminal
+            {copy.title}
           </h2>
           <div className="terminal-tools">
             <span className="runtime-status" data-status={status} role="status">
-              <span aria-hidden="true" />{statusLabels[status]}
+              <span aria-hidden="true" />{copy.status[status]}
             </span>
             <Button variant="ghost" size="sm" shape="square" icon={BroomIcon} type="button"
-              title="Clear terminal" aria-label="Clear terminal" onClick={clear} disabled={status === "running" || pending.current !== null} />
+              title={copy.clear} aria-label={copy.clear} onClick={clear} disabled={status === "running" || pending.current !== null} />
           </div>
         </div>
         <div className="terminal-body">
-          <div className="transcript" ref={transcript} role="log" aria-label="Terminal output" tabIndex={0}>
-            <p className="terminal-comment">{"// php-rs · browser playground"}<br />{"// Type help for available commands"}</p>
-            {entries.map(({ command, chunks, exitCode, truncated, message }, index) => (
+          <div className="transcript" ref={transcript} role="log" aria-label={copy.output} tabIndex={0}>
+            <p className="terminal-comment">{"// "}{copy.playground}<br />{"// "}{copy.helpHint}</p>
+            {entries.map(({ command, chunks, exitCode, truncated, messageKey, message, showHelp }, index) => (
               <div className="entry" key={index}>
                 {command && <div className="command-line"><span className="prompt" aria-hidden="true">$</span><span>{command}</span></div>}
                 {chunks?.length > 0 && <pre className="command-output">{chunks.map(({ stream, text }, i) => (
                   <span key={i} className={stream}>{text}</span>
                 ))}</pre>}
-                {truncated && <p className="terminal-comment">Output truncated at 32 KiB.</p>}
+                {showHelp && <pre className="command-output">{formatHelp(copy.help)}</pre>}
+                {truncated && <p className="terminal-comment">{copy.truncated}</p>}
+                {messageKey && <p className="terminal-error">{copy[messageKey].replace("{command}", commandUsage)}</p>}
                 {message && <p className="terminal-error">{message}</p>}
-                {exitCode > 0 && <p className="terminal-error">Exited with status {exitCode}.</p>}
+                {exitCode > 0 && <p className="terminal-error">{copy.exit.replace("{code}", exitCode)}</p>}
               </div>
             ))}
           </div>
@@ -189,37 +187,37 @@ export function Terminal({ inputRef }) {
             <textarea
               ref={inputRef}
               id="terminal-input"
-              aria-label="PHP command"
+              aria-label={copy.input}
               rows={2}
               maxLength={16384}
               spellCheck={false}
               autoCorrect="off"
               autoCapitalize="off"
-              placeholder="Enter a PHP command"
+              placeholder={copy.placeholder}
               value={value}
               onChange={(event) => { setValue(event.target.value); historyIndex.current = history.current.length; }}
               onKeyDown={handleKey}
             />
             {status === "running" ? (
-              <Button type="button" variant="secondary" size="sm" icon={SquareIcon} onClick={() => abort("Execution stopped.")}>Stop</Button>
+              <Button type="button" variant="secondary" size="sm" icon={SquareIcon} onClick={() => abort("stopped")}>{copy.stop}</Button>
             ) : status === "error" ? (
-              <Button type="button" variant="secondary" size="sm" onClick={boot}>Retry</Button>
+              <Button type="button" variant="secondary" size="sm" onClick={boot}>{copy.retry}</Button>
             ) : (
-              <Button className="run-button" type="submit" size="sm" variant="ghost" icon={PlayIcon} disabled={status !== "ready"}>Run</Button>
+              <Button className="run-button" type="submit" size="sm" variant="ghost" icon={PlayIcon} disabled={status !== "ready"}>{copy.run}</Button>
             )}
           </form>
         </div>
         <div className="terminal-foot">
-          <span><kbd>Enter</kbd> to run</span>
-          <span>{elapsed === null ? "WASI Preview 1" : `${elapsed} ms`}</span>
+          <span>{runHintBefore}<kbd>Enter</kbd>{runHintAfter}</span>
+          <span>{elapsed === null ? "WASI Preview 1" : new Intl.NumberFormat(locale, { style: "unit", unit: "millisecond" }).format(elapsed)}</span>
         </div>
       </div>
       <div className="examples">
-        <span>Try an example</span>
+        <span>{copy.examples}</span>
         {examples.map((example) => (
-          <Button key={example.label} variant="secondary" size="sm" type="button"
+          <Button key={example.id} variant="secondary" size="sm" type="button"
             disabled={status !== "ready"} onClick={() => submit(exampleCommand(example))}>
-            {example.label}
+            {copy.exampleLabels[example.id]}
           </Button>
         ))}
       </div>

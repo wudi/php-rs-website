@@ -1,54 +1,97 @@
-import React, { useLayoutEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Badge } from "@cloudflare/kumo/components/badge";
 import { LinkButton } from "@cloudflare/kumo/components/button";
-import { BracketsCurlyIcon, CodeIcon, CpuIcon, GithubLogoIcon, TerminalWindowIcon, TreeStructureIcon, BookOpenIcon } from "@phosphor-icons/react";
+import { Select } from "@cloudflare/kumo/components/select";
+import { BracketsCurlyIcon, CodeIcon, CpuIcon, GithubLogoIcon, GlobeIcon, TerminalWindowIcon, TreeStructureIcon, BookOpenIcon } from "@phosphor-icons/react";
 import "@cloudflare/kumo/styles/standalone";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "./site.css";
 import { defaultExtensions, optionalExtensions } from "./extensions";
+import { browserLanguage, languageNames, readLanguagePreference, saveLanguagePreference, translations } from "./i18n";
 import { Terminal } from "./Terminal";
 
 const repository = "https://github.com/wudi/php-rs";
 
-const stages = [
-  { Icon: BracketsCurlyIcon, title: "Lexer & parser", detail: "A byte-accurate lexer tokenizes PHP source. The parser uses PHP’s grammar to turn those tokens into a syntax tree." },
-  { Icon: TreeStructureIcon, title: "Bytecode compiler", detail: "The compiler turns the syntax tree into bytecode while preserving PHP’s evaluation order." },
-  { Icon: CpuIcon, title: "Virtual machine", detail: "The Rust VM executes the opcodes and supplies PHP values, call frames, and built-in functions." },
-];
+const stageIcons = [BracketsCurlyIcon, TreeStructureIcon, CpuIcon];
+const navSections = ["playground", "architecture", "extensions", "docs"];
+const languages = Object.entries(languageNames).map(([value, name]) => ({
+  value,
+  label: <span lang={value}>{name}</span>,
+}));
 
-function Brand() {
+function Brand({ label }) {
   return (
-    <a className="brand" href="#" aria-label="php-rs home">
+    <a className="brand" href="#" aria-label={label}>
       <span className="brand-mark"><CodeIcon size={20} weight="bold" aria-hidden="true" /></span>
       <span>php<span className="brand-suffix">-rs</span></span>
     </a>
   );
 }
 
+function InlineCode({ message, code }) {
+  const [before, after] = message.split("{code}");
+  return <>{before}<code>{code}</code>{after}</>;
+}
+
 function App() {
   const inputRef = useRef(null);
+  const [preference, setPreference] = useState(readLanguagePreference);
+  const [detected, setDetected] = useState(browserLanguage);
+  const locale = preference === "auto" ? detected : preference;
+  const { site, terminal } = translations[locale];
 
   useLayoutEffect(() => {
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
   }, []);
 
+  useLayoutEffect(() => {
+    document.documentElement.lang = locale;
+    document.title = site.title;
+    document.querySelector('meta[name="description"]').content = site.description;
+  }, [locale, site]);
+
+  useEffect(() => {
+    const update = () => setDetected(browserLanguage());
+    window.addEventListener("languagechange", update);
+    return () => window.removeEventListener("languagechange", update);
+  }, []);
+
+  function changeLanguage(next) {
+    if (next === null) return;
+    setPreference(next);
+    saveLanguagePreference(next);
+  }
+
   return (
     <>
-      <a className="skip-link" href="#main">Skip to content</a>
+      <a className="skip-link" href="#main">{site.skip}</a>
       <header className="site-header">
         <div className="site-width header-inner">
-          <Brand />
-          <nav aria-label="Main navigation">
-            <a href="#playground">Playground</a>
-            <a href="#architecture">Architecture</a>
-            <a href="#extensions">Extensions</a>
-            <a href="#docs">Docs</a>
+          <Brand label={site.home} />
+          <nav aria-label={site.navigation}>
+            {navSections.map((section, index) => <a key={section} href={`#${section}`}>{site.nav[index]}</a>)}
           </nav>
-          <LinkButton className="github-button" variant="secondary" icon={GithubLogoIcon} href={repository} aria-label="php-rs on GitHub">
-            <span>GitHub</span>
-          </LinkButton>
+          <div className="header-actions">
+            <Select
+              aria-label={site.language}
+              value={preference}
+              onValueChange={changeLanguage}
+              items={[{ value: "auto", label: site.automatic }, ...languages]}
+              align="end"
+              alignItemWithTrigger={false}
+              renderValue={() => (
+                <span className="language-value">
+                  <GlobeIcon size={16} aria-hidden="true" />
+                  <span lang={locale}>{languageNames[locale]}</span>
+                </span>
+              )}
+            />
+            <LinkButton className="github-button" variant="secondary" icon={GithubLogoIcon} href={repository} aria-label={site.github}>
+              <span>GitHub</span>
+            </LinkButton>
+          </div>
         </div>
       </header>
 
@@ -56,44 +99,47 @@ function App() {
         <div className="hero">
           <div className="site-width hero-grid">
             <div className="hero-copy">
-              <Badge className="hero-badge" variant="outline">PHP 8.5 interpreter</Badge>
-              <h1>PHP, powered<br />by <em>Rust.</em></h1>
-              <p>php-rs is an experimental PHP interpreter written in Rust. Run PHP code in your browser with WebAssembly.</p>
+              <Badge className="hero-badge" variant="outline">{site.badge}</Badge>
+              <h1>{site.heading[0]}<br />{site.heading[1]}<em>Rust</em>{site.heading[2]}</h1>
+              <p>{site.intro}</p>
               <div className="hero-actions">
                 <LinkButton className="hero-button" variant="ghost" size="lg" icon={TerminalWindowIcon} href="#playground"
-                  onClick={() => inputRef.current.focus({ preventScroll: true })}>Try the terminal</LinkButton>
-                <LinkButton variant="secondary" size="lg" icon={BookOpenIcon} href="#docs">Read the docs</LinkButton>
+                  onClick={() => inputRef.current.focus({ preventScroll: true })}>{site.tryTerminal}</LinkButton>
+                <LinkButton variant="secondary" size="lg" icon={BookOpenIcon} href="#docs">{site.readDocs}</LinkButton>
               </div>
             </div>
-            <Terminal inputRef={inputRef} />
+            <Terminal inputRef={inputRef} locale={locale} copy={terminal} />
           </div>
         </div>
 
         <section className="architecture site-width" id="architecture" aria-labelledby="architecture-title">
-          <h2 id="architecture-title">How php-rs runs your code</h2>
+          <h2 id="architecture-title">{site.architecture}</h2>
           <div className="stage-grid">
-            {stages.map(({ Icon, title, detail }) => (
-              <article key={title} className="stage">
-                <span className="stage-icon"><Icon size={21} aria-hidden="true" /></span>
-                <h3>{title}</h3>
-                <p>{detail}</p>
-              </article>
-            ))}
+            {stageIcons.map((Icon, index) => {
+              const [title, detail] = site.stages[index];
+              return (
+                <article key={index} className="stage">
+                  <span className="stage-icon"><Icon size={21} aria-hidden="true" /></span>
+                  <h3>{title}</h3>
+                  <p>{detail}</p>
+                </article>
+              );
+            })}
           </div>
         </section>
 
         <section className="extensions site-width" id="extensions" aria-labelledby="extensions-title">
-          <h2 id="extensions-title">Native extensions</h2>
-          <p>The default macOS build on Apple Silicon registers these modules. Linux release packages ship a smaller set. Run <code>php-rs -m</code> to see what your build loads.</p>
+          <h2 id="extensions-title">{site.extensions}</h2>
+          <p><InlineCode message={site.extensionsText} code="php-rs -m" /></p>
           <ul className="extension-grid" role="list">
             {defaultExtensions.map((name) => <li key={name}><code>{name}</code></li>)}
           </ul>
-          <h3>Optional modules</h3>
+          <h3>{site.optional}</h3>
           <dl className="extension-features">
             {optionalExtensions.map(({ name, feature }) => (
               <div key={name}>
                 <dt><code>{name}</code></dt>
-                <dd>Build with <code>--features {feature}</code></dd>
+                <dd><InlineCode message={site.buildWith} code={`--features ${feature}`} /></dd>
               </div>
             ))}
           </dl>
@@ -101,23 +147,23 @@ function App() {
 
         <section className="docs site-width" id="docs" aria-labelledby="docs-title">
           <div>
-            <h2 id="docs-title">Using the terminal</h2>
-            <p>Use <code>php-rs -r</code> with a quoted snippet, or paste PHP directly. Each command starts a fresh VM in your browser.</p>
-            <a className="text-link" href={`${repository}#build`}>Native build instructions</a>
+            <h2 id="docs-title">{site.docs}</h2>
+            <p><InlineCode message={site.docsText} code="php-rs -r" /></p>
+            <a className="text-link" href={`${repository}#build`}>{site.nativeBuild}</a>
           </div>
           <div className="docs-notes">
             <pre><code>{"php-rs -r 'echo PHP_VERSION, PHP_EOL;'"}</code></pre>
-            <p>The browser build supports a subset of PHP extensions and standard streams. Networking, native processes, and FFI are unavailable.</p>
+            <p>{site.browserLimits}</p>
           </div>
         </section>
       </main>
 
       <footer className="site-footer">
         <div className="site-width footer-inner">
-          <Brand />
+          <Brand label={site.home} />
           <div>
-            <a href="/runtime/notices/LICENSE">MIT license</a>
-            <a href="/runtime/notices/THIRD-PARTY.md">Third-party notices</a>
+            <a href="/runtime/notices/LICENSE">{site.license}</a>
+            <a href="/runtime/notices/THIRD-PARTY.md">{site.notices}</a>
           </div>
         </div>
       </footer>

@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { Badge } from "@cloudflare/kumo/components/badge";
 import { LinkButton } from "@cloudflare/kumo/components/button";
@@ -29,6 +29,10 @@ function Brand() {
 
 function App() {
   const inputRef = useRef(null);
+
+  useLayoutEffect(() => {
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, []);
 
   return (
     <>

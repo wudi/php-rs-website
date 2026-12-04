@@ -7,6 +7,7 @@ import "@cloudflare/kumo/styles/standalone";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "./site.css";
+import { defaultExtensions, optionalExtensions } from "./extensions";
 import { Terminal } from "./Terminal";
 
 const repository = "https://github.com/wudi/php-rs";
@@ -38,6 +39,7 @@ function App() {
           <nav aria-label="Main navigation">
             <a href="#playground">Playground</a>
             <a href="#architecture">Architecture</a>
+            <a href="#extensions">Extensions</a>
             <a href="#docs">Docs</a>
           </nav>
           <LinkButton className="github-button" variant="secondary" icon={GithubLogoIcon} href={repository} aria-label="php-rs on GitHub">
@@ -74,6 +76,23 @@ function App() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section className="extensions site-width" id="extensions" aria-labelledby="extensions-title">
+          <h2 id="extensions-title">Native extensions</h2>
+          <p>The default macOS build on Apple Silicon registers these modules. Linux release packages ship a smaller set. Run <code>php-rs -m</code> to see what your build loads.</p>
+          <ul className="extension-grid" role="list">
+            {defaultExtensions.map((name) => <li key={name}><code>{name}</code></li>)}
+          </ul>
+          <h3>Optional modules</h3>
+          <dl className="extension-features">
+            {optionalExtensions.map(({ name, feature }) => (
+              <div key={name}>
+                <dt><code>{name}</code></dt>
+                <dd>Build with <code>--features {feature}</code></dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <section className="docs site-width" id="docs" aria-labelledby="docs-title">

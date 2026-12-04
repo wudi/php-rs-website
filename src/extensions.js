@@ -13,6 +13,7 @@ export const defaultExtensions = [
 ];
 
 export const optionalExtensions = [
+  { name: "ev", feature: "ext-ev" },
   { name: "parallel", feature: "ext-parallel" },
   { name: "yaml", feature: "ext-yaml" },
 ];

@@ -14,6 +14,8 @@ export const defaultExtensions = [
 
 export const optionalExtensions = [
   { name: "ev", feature: "ext-ev" },
+  { name: "memcached", feature: "ext-memcached" },
   { name: "parallel", feature: "ext-parallel" },
+  { name: "redis", feature: "ext-redis" },
   { name: "yaml", feature: "ext-yaml" },
 ];

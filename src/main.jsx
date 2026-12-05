@@ -11,8 +11,11 @@ import "./site.css";
 import { defaultExtensions, optionalExtensions } from "./extensions";
 import { browserLanguage, languageNames, readLanguagePreference, saveLanguagePreference, translations } from "./i18n";
 import { Playground } from "./Playground";
+import { releaseVersion } from "./version.js";
 
 const repository = "https://github.com/wudi/php-rs";
+const releaseUrl = `${repository}/releases/tag/${releaseVersion}`;
+const releaseDocs = `${repository}/tree/${releaseVersion}`;
 
 const stageIcons = [BracketsCurlyIcon, TreeStructureIcon, CpuIcon];
 const navSections = ["playground", "architecture", "extensions", "docs"];
@@ -112,6 +115,18 @@ function App() {
           </div>
         </div>
 
+        <section className="release site-width" id="release" aria-labelledby="release-title">
+          <div>
+            <h2 id="release-title">{site.releaseTitle.replace("{version}", releaseVersion)}</h2>
+            <p>{site.releaseNative}</p>
+            <p>{site.releaseWasi}</p>
+          </div>
+          <div className="release-links">
+            <LinkButton variant="secondary" icon={GithubLogoIcon} href={releaseUrl}>{site.releaseDownloads}</LinkButton>
+            <a className="text-link" href={`${releaseDocs}#browser`}>{site.browserApi}</a>
+          </div>
+        </section>
+
         <section className="architecture site-width" id="architecture" aria-labelledby="architecture-title">
           <h2 id="architecture-title">{site.architecture}</h2>
           <div className="stage-grid">
@@ -149,7 +164,7 @@ function App() {
           <div>
             <h2 id="docs-title">{site.docs}</h2>
             <p>{site.docsText}</p>
-            <a className="text-link" href={`${repository}#build`}>{site.nativeBuild}</a>
+            <a className="text-link" href={`${releaseDocs}#build`}>{site.nativeBuild}</a>
           </div>
           <div className="docs-notes">
             <pre><code>php-rs hello.php</code></pre>

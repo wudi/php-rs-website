@@ -35,8 +35,8 @@ followed by `npx wrangler dev`.
 
 ## Runtime
 
-`public/runtime/php-rs-v0.1.0-exp.1.wasm.gz` contains the WebAssembly binary from
-the [php-rs v0.1.0-exp.1 release](https://github.com/wudi/php-rs/releases/tag/v0.1.0-exp.1).
+`public/runtime/php-rs-v0.1.0-exp.2.wasm.gz` contains the WebAssembly binary from
+the browser archive of the [php-rs v0.1.0-exp.2 release](https://github.com/wudi/php-rs/releases/tag/v0.1.0-exp.2).
 The website bundles the runtime so builds can run without access to the
 php-rs repository. Its browser worker decompresses the gzip stream and compiles
 the WASM once per worker. The corresponding license notices are in
@@ -44,5 +44,6 @@ the WASM once per worker. The corresponding license notices are in
 
 To update the runtime, verify the upstream release archive's SHA-256, extract
 `php-rs-wasi.wasm`, and compress it with `gzip -n -9`. Use a new versioned filename
-and update its references in `src/php.worker.js` and `public/_headers`. Copy the
-license files and notices from the same archive.
+and update the release version in `src/version.js` and the path in `public/_headers`.
+Update the release highlights in `src/i18n/` and copy the license files and
+notices from the same archive.

@@ -9,8 +9,14 @@
   The pinned sources shipped with the [PHP License 3.01](LICENSE-PHP)
   and [Zend Engine License 2.00](LICENSE-ZEND).
   See [PHP's licensing notes](https://www.php.net/license/).
+- **JetBrains/phpstorm-stubs** provides builtin declarations for php-ls under the
+  [Apache License 2.0](https://github.com/JetBrains/phpstorm-stubs/blob/v2026.3/LICENSE).
+  The pinned submodule includes the license.
 - **timelib** is vendored from php-src's `ext/date/lib` and includes its
   [MIT license](crates/php-engine/third_party/timelib/LICENSE.rst).
+- **libev 4.27** is vendored from PECL Ev 1.2.3 under the BSD license option.
+  See its [license](crates/php-engine/third_party/libev/LICENSE) and
+  [source provenance](crates/php-engine/third_party/libev/SOURCE).
 - **Lexbor** includes its [license](crates/php-engine/third_party/lexbor/LICENSE)
   and [notice](crates/php-engine/third_party/lexbor/NOTICE).
 - **file/libmagic** includes its
@@ -18,3 +24,5 @@
 - **Composer** and the bundled SPDX library include their
   [Composer license](crates/php-cli/src/composer/runtime/LICENSE) and
   [SPDX library license](crates/php-cli/src/composer/runtime/spdx/LICENSE).
+- **@bjorn3/browser_wasi_shim** provides the browser WASI host. The browser
+  archive includes its MIT and Apache 2.0 licenses under `wasi-shim/`.

@@ -1,6 +1,7 @@
 import { ConsoleStdout, File, OpenFile, PreopenDirectory, WASI } from "@bjorn3/browser_wasi_shim";
+import { releaseVersion } from "./version.js";
 
-const runtimeUrl = "/runtime/php-rs-v0.1.0-exp.1.wasm.gz";
+const runtimeUrl = `/runtime/php-rs-${releaseVersion}.wasm.gz`;
 const outputLimit = 32 * 1024;
 let module;
 

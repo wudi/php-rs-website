@@ -282,7 +282,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   padding-block: 2.6rem;
   border-bottom: 1px solid var(--color-kumo-hairline);
 }
-.release h2, .architecture h2, .extensions h2, .docs h2 {
+.release h2, .tooling h2, .architecture h2, .extensions h2, .docs h2 {
   margin: 0;
   font-size: clamp(1.6rem, 3vw, 2.15rem);
   line-height: 1.15;
@@ -294,8 +294,11 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .release p + p { margin-top: .4rem; }
 .release-links { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem 1rem; }
 .release-links .text-link { margin-top: 0; }
-.architecture { padding-block: 3.1rem 3.5rem; }
-.stage-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin-top: 1.25rem; }
+.tooling, .architecture { padding-block: 3.1rem 3.5rem; }
+.tooling { border-bottom: 1px solid var(--color-kumo-hairline); }
+.stage-grid, .tool-grid { display: grid; gap: .85rem; margin-top: 1.25rem; }
+.stage-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .stage {
   padding: 1.15rem 1.2rem 1.2rem;
   background: var(--color-kumo-base);
@@ -313,6 +316,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 .stage h3 { margin: .85rem 0 .4rem; font-size: 1.04rem; font-weight: 650; }
 .release p, .stage p, .extensions p, .docs p { margin: 0; color: var(--text-color-kumo-subtle); font-size: .975rem; line-height: 1.6; }
+.tool-card { display: flex; flex-direction: column; align-items: stretch; }
+.tool-card p { flex: 1; }
+.tool-card pre { margin: .85rem 0 0; }
+.tool-card .text-link { align-self: flex-start; }
 .extensions {
   padding-block: 2.6rem 3.1rem;
   border-top: 1px solid var(--color-kumo-hairline);
@@ -340,7 +347,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .extensions h3 { margin: 1.4rem 0 0; font-size: 1.04rem; font-weight: 650; }
 .extension-features {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  max-width: 37rem;
+  max-width: 52rem;
   margin-top: .65rem;
 }
 .extension-features dd { margin: .2rem 0 0; color: var(--text-color-kumo-subtle); }
@@ -354,14 +361,14 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .docs h2 { margin-bottom: .65rem; }
 .text-link { display: inline-block; color: var(--text-color-kumo-link); margin-top: .8rem; text-decoration: underline; text-underline-offset: .2em; }
 .docs-notes { min-width: 0; }
-.docs-notes pre {
-  margin: 0 0 .65rem;
+.tool-card pre, .docs-notes pre {
   padding: .75rem 1rem;
   overflow: auto;
   background: var(--color-kumo-recessed);
   border-radius: 8px;
   font: .88rem / 1.5 var(--mono);
 }
+.docs-notes pre { margin: 0 0 .65rem; }
 .site-footer { border-top: 1px solid var(--color-kumo-hairline); background: var(--color-kumo-base); }
 .footer-inner, .footer-inner > div {
   display: flex;
@@ -395,6 +402,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .hero h1 { font-size: clamp(2.5rem, 11vw, 4.2rem); }
   .hero-grid { width: min(100% - 2rem, 720px); padding-block: 2.5rem 2rem; }
   .playground-head, .editor-toolbar, .output-head, .program-output, .playground-foot { padding-inline: .75rem; }
-  .stage-grid, .docs { grid-template-columns: 1fr; }
-  .architecture { padding-block: 2.4rem; }
+  .stage-grid, .tool-grid, .docs { grid-template-columns: minmax(0, 1fr); }
+  .tooling, .architecture { padding-block: 2.4rem; }
 }

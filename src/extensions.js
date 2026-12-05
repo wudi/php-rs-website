@@ -4,18 +4,22 @@ export const defaultExtensions = [
   "dba", "dom", "exif", "FFI", "fileinfo", "filter", "ftp",
   "gd", "gettext", "gmp", "hash", "iconv", "intl", "json",
   "ldap", "lexbor", "libxml", "mbstring", "mysqli", "mysqlnd", "odbc",
-  "OPcache", "openssl", "pcntl", "pcre", "PDO", "pdo_dblib", "pdo_mysql",
+  "openssl", "pcntl", "pcre", "PDO", "pdo_dblib", "pdo_mysql",
   "PDO_ODBC", "pdo_pgsql", "pdo_sqlite", "pgsql", "Phar", "posix", "random",
   "readline", "Reflection", "session", "shmop", "SimpleXML", "snmp", "soap",
   "sockets", "sodium", "SPL", "sqlite3", "standard", "sysvmsg", "sysvsem",
   "sysvshm", "tidy", "tokenizer", "uri", "xml", "xmlreader", "xmlwriter",
-  "xsl", "zip", "zlib",
+  "xsl", "Zend OPcache", "zip", "zlib",
 ];
 
 export const optionalExtensions = [
   { name: "ev", feature: "ext-ev" },
+  { name: "imap", feature: "ext-imap" },
   { name: "memcached", feature: "ext-memcached" },
+  { name: "mongodb", feature: "ext-mongodb" },
   { name: "parallel", feature: "ext-parallel" },
+  { name: "pdo_sqlsrv", feature: "ext-pdo-sqlsrv" },
   { name: "redis", feature: "ext-redis" },
+  { name: "sqlsrv", feature: "ext-sqlsrv" },
   { name: "yaml", feature: "ext-yaml" },
 ];

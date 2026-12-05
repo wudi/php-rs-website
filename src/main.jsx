@@ -3,7 +3,10 @@ import { createRoot } from "react-dom/client";
 import { Badge } from "@cloudflare/kumo/components/badge";
 import { LinkButton } from "@cloudflare/kumo/components/button";
 import { Select } from "@cloudflare/kumo/components/select";
-import { BracketsCurlyIcon, CodeIcon, CpuIcon, GithubLogoIcon, GlobeIcon, TreeStructureIcon, BookOpenIcon } from "@phosphor-icons/react";
+import {
+  BookOpenIcon, BracketsCurlyIcon, CodeBlockIcon, CodeIcon, CpuIcon,
+  GithubLogoIcon, GlobeIcon, PackageIcon, TreeStructureIcon,
+} from "@phosphor-icons/react";
 import "@cloudflare/kumo/styles/standalone";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
@@ -16,9 +19,22 @@ import { releaseVersion } from "./version.js";
 const repository = "https://github.com/wudi/php-rs";
 const releaseUrl = `${repository}/releases/tag/${releaseVersion}`;
 const releaseDocs = `${repository}/tree/${releaseVersion}`;
+const releaseGuides = `${repository}/blob/${releaseVersion}/docs`;
 
 const stageIcons = [BracketsCurlyIcon, TreeStructureIcon, CpuIcon];
-const navSections = ["playground", "architecture", "extensions", "docs"];
+const navSections = ["playground", "tooling", "architecture", "extensions", "docs"];
+const developerTools = [
+  { id: "composer", Icon: PackageIcon, commands: "php-rs composer install" },
+  {
+    id: "php-ls",
+    Icon: CodeBlockIcon,
+    commands: [
+      "git submodule update --init",
+      "cargo build --release --locked -p php-ls",
+      "target/release/php-ls --stdio",
+    ].join("\n"),
+  },
+];
 const languages = Object.entries(languageNames).map(([value, name]) => ({
   value,
   label: <span lang={value}>{name}</span>,
@@ -124,6 +140,24 @@ function App() {
           <div className="release-links">
             <LinkButton variant="secondary" icon={GithubLogoIcon} href={releaseUrl}>{site.releaseDownloads}</LinkButton>
             <a className="text-link" href={`${releaseDocs}#browser`}>{site.browserApi}</a>
+          </div>
+        </section>
+
+        <section className="tooling site-width" id="tooling" aria-labelledby="tooling-title">
+          <h2 id="tooling-title">{site.tooling}</h2>
+          <div className="tool-grid">
+            {developerTools.map(({ id, Icon, commands }) => {
+              const { title, description, guide } = site.tools[id];
+              return (
+                <article key={id} className="stage tool-card">
+                  <span className="stage-icon"><Icon size={21} aria-hidden="true" /></span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                  <pre><code>{commands}</code></pre>
+                  <a className="text-link" href={`${releaseGuides}/${id}.md`}>{guide}</a>
+                </article>
+              );
+            })}
           </div>
         </section>
 

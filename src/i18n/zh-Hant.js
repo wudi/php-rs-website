@@ -15,9 +15,10 @@ export default {
     tryPlayground: "試用編輯器",
     readDocs: "閱讀文件",
     releaseTitle: "{version} 實驗版",
-    releaseNative: "原生發行套件包含 php-rs、php-fpm、內建 Composer，以及新增的 Redis 和 Memcached 擴充模組。Linux 發行測試涵蓋 WordPress、Laravel、Symfony、CodeIgniter、Yii2 和 Webman。",
-    releaseWasi: "WASI 提供可在 Wasmtime 中執行的命令列版本，以及附有 JavaScript API 的瀏覽器版本。",
+    releaseHighlights: "此版本提升了 PHP 相容性，新增 IMAP、SQL Server（sqlsrv 和 pdo_sqlsrv）及 MongoDB 模組，並可透過 PCOV 和 Xdebug 為 PHPUnit 收集行覆蓋率。",
+    releasePackages: "macOS arm64、Linux arm64 和 Linux x64 均提供原生發行套件和 VSIX 擴充套件。WASI 發行套件可用於 Wasmtime 和瀏覽器。",
     releaseDownloads: "發行說明與下載",
+    releaseInstall: "安裝並驗證發行套件",
     browserApi: "瀏覽器 API 文件",
     tooling: "開發工具",
     tools: {
@@ -28,8 +29,8 @@ export default {
       },
       "php-ls": {
         title: "PHP 語言伺服器（php-ls）",
-        description: "從原始碼建置專案提供的 PHP 8.5 語言伺服器，連接編輯器後即可使用程式碼補全、診斷和移至定義。",
-        guide: "在編輯器中設定 php-ls",
+        description: "在編輯器中安裝 VSIX 擴充套件後，即可依 PHP 版本分析程式碼，並使用工作區索引、PHPDoc 型別推斷、範本導覽和跨檔案參數重新命名。",
+        guide: "安裝編輯器擴充套件",
       },
     },
     architecture: "php-rs 如何執行程式碼",

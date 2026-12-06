@@ -14,12 +14,16 @@ export const defaultExtensions = [
 
 export const optionalExtensions = [
   { name: "ev", feature: "ext-ev" },
+  { name: "igbinary", feature: "ext-redis-igbinary" },
   { name: "imap", feature: "ext-imap" },
   { name: "memcached", feature: "ext-memcached" },
   { name: "mongodb", feature: "ext-mongodb" },
+  { name: "msgpack", feature: "ext-redis-msgpack" },
   { name: "parallel", feature: "ext-parallel" },
+  { name: "pcov", feature: "ext-pcov" },
   { name: "pdo_sqlsrv", feature: "ext-pdo-sqlsrv" },
   { name: "redis", feature: "ext-redis" },
   { name: "sqlsrv", feature: "ext-sqlsrv" },
+  { name: "xdebug", feature: "ext-xdebug" },
   { name: "yaml", feature: "ext-yaml" },
 ];

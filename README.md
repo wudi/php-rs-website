@@ -35,8 +35,8 @@ followed by `npx wrangler dev`.
 
 ## Runtime
 
-`public/runtime/php-rs-v0.1.0-exp.2.wasm.gz` contains the WebAssembly binary from
-the browser archive of the [php-rs v0.1.0-exp.2 release](https://github.com/wudi/php-rs/releases/tag/v0.1.0-exp.2).
+`public/runtime/php-rs-v0.1.0-exp.3.wasm.gz` contains the WebAssembly binary from
+the browser archive of the [php-rs v0.1.0-exp.3 release](https://github.com/wudi/php-rs/releases/tag/v0.1.0-exp.3).
 The website bundles the runtime so builds can run without access to the
 php-rs repository. Its browser worker decompresses the gzip stream and compiles
 the WASM once per worker. The corresponding license notices are in

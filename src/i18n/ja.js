@@ -15,9 +15,10 @@ export default {
     tryPlayground: "エディターを試す",
     readDocs: "ドキュメントを読む",
     releaseTitle: "実験版 {version}",
-    releaseNative: "ネイティブ版には php-rs、php-fpm、組み込み Composer、新しい Redis および Memcached 拡張が含まれます。Linux 版のリリーステストでは WordPress、Laravel、Symfony、CodeIgniter、Yii2、Webman を検証しています。",
-    releaseWasi: "WASI 版には Wasmtime 向けのコマンドライン版と、JavaScript API を備えたブラウザー版があります。",
+    releaseHighlights: "PHP との互換性を向上し、IMAP、SQL Server（sqlsrv と pdo_sqlsrv）、MongoDB のモジュールを追加しました。PCOV と Xdebug を使って PHPUnit の行カバレッジを計測できます。",
+    releasePackages: "macOS arm64、Linux arm64、Linux x64 向けにネイティブパッケージと VSIX パッケージを提供しています。Wasmtime とブラウザー向けの WASI パッケージもあります。",
     releaseDownloads: "リリースノートとダウンロード",
+    releaseInstall: "パッケージのインストールと検証",
     browserApi: "ブラウザー API のドキュメント",
     tooling: "開発ツール",
     tools: {
@@ -28,8 +29,8 @@ export default {
       },
       "php-ls": {
         title: "PHP 言語サーバー（php-ls）",
-        description: "PHP 8.5 対応の言語サーバーをソースからビルドし、エディターに接続すると、コード補完、診断、定義への移動が使えます。",
-        guide: "エディターで php-ls を設定する",
+        description: "エディターに VSIX をインストールすると、PHP バージョンに応じた解析、ワークスペースのインデックス作成、PHPDoc からの型推論、テンプレート間の移動、複数ファイルにまたがるパラメーター名の変更が使えます。",
+        guide: "エディター拡張機能をインストール",
       },
     },
     architecture: "php-rs がコードを実行する仕組み",

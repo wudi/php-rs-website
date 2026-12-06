@@ -15,9 +15,10 @@ export default {
     tryPlayground: "편집기 사용해 보기",
     readDocs: "문서 읽기",
     releaseTitle: "실험판 {version}",
-    releaseNative: "네이티브 패키지에는 php-rs, php-fpm, 내장 Composer와 새 Redis 및 Memcached 확장이 포함됩니다. Linux 릴리스 테스트는 WordPress, Laravel, Symfony, CodeIgniter, Yii2, Webman을 검증합니다.",
-    releaseWasi: "WASI 릴리스는 Wasmtime용 명령줄 도구와 JavaScript API를 제공하는 브라우저 패키지를 포함합니다.",
+    releaseHighlights: "이번 릴리스는 PHP 호환성을 개선하고 IMAP, SQL Server(sqlsrv 및 pdo_sqlsrv), MongoDB 모듈을 추가했습니다. PCOV와 Xdebug를 통해 PHPUnit의 줄 커버리지를 측정할 수 있습니다.",
+    releasePackages: "macOS arm64, Linux arm64, Linux x64용 네이티브 및 VSIX 패키지를 제공합니다. WASI 패키지는 Wasmtime과 브라우저에서 사용할 수 있습니다.",
     releaseDownloads: "릴리스 노트 및 다운로드",
+    releaseInstall: "패키지 설치 및 검증",
     browserApi: "브라우저 API 문서",
     tooling: "개발 도구",
     tools: {
@@ -28,8 +29,8 @@ export default {
       },
       "php-ls": {
         title: "PHP 언어 서버(php-ls)",
-        description: "PHP 8.5 언어 서버를 소스에서 빌드하고 편집기에 연결하면 코드 완성, 진단, 정의로 이동을 사용할 수 있습니다.",
-        guide: "편집기에서 php-ls 설정하기",
+        description: "편집기에 VSIX를 설치하면 PHP 버전에 맞춘 코드 분석, 작업 영역 인덱싱, PHPDoc 타입 추론, 템플릿 탐색, 여러 파일에 걸친 매개변수 이름 변경을 사용할 수 있습니다.",
+        guide: "편집기 확장 설치",
       },
     },
     architecture: "php-rs가 코드를 실행하는 방식",

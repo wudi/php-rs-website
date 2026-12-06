@@ -15,9 +15,10 @@ export default {
     tryPlayground: "Try the Playground",
     readDocs: "Read the docs",
     releaseTitle: "{version} experimental release",
-    releaseNative: "Native packages ship php-rs, php-fpm, built-in Composer, and the new Redis and Memcached extensions. Linux release tests cover WordPress, Laravel, Symfony, CodeIgniter, Yii2, and Webman.",
-    releaseWasi: "The WASI release includes a Wasmtime command and a browser package with a JavaScript API.",
+    releaseHighlights: "This release improves PHP compatibility, adds IMAP, SQL Server (sqlsrv and pdo_sqlsrv) and MongoDB modules, and supports PHPUnit line coverage through PCOV and Xdebug.",
+    releasePackages: "Native and VSIX packages are available for macOS arm64, Linux arm64, and Linux x64. WASI packages are available for Wasmtime and the browser.",
     releaseDownloads: "Release notes and downloads",
+    releaseInstall: "Install and verify packages",
     browserApi: "Browser API documentation",
     tooling: "Developer tools",
     tools: {
@@ -28,8 +29,8 @@ export default {
       },
       "php-ls": {
         title: "PHP language server (php-ls)",
-        description: "Build the project's PHP 8.5 language server from source and connect it to your editor for completion, diagnostics, and go-to-definition.",
-        guide: "Set up php-ls in your editor",
+        description: "Install the VSIX in your editor to get PHP version-aware analysis, workspace indexing, PHPDoc inference, template navigation, and cross-file parameter renaming.",
+        guide: "Install the editor extension",
       },
     },
     architecture: "How php-rs runs your code",

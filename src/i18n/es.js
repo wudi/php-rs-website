@@ -15,9 +15,10 @@ export default {
     tryPlayground: "Prueba el editor",
     readDocs: "Lee la documentación",
     releaseTitle: "Versión experimental {version}",
-    releaseNative: "Los paquetes nativos incluyen php-rs, php-fpm, Composer integrado y las nuevas extensiones Redis y Memcached. Las pruebas de la versión para Linux cubren WordPress, Laravel, Symfony, CodeIgniter, Yii2 y Webman.",
-    releaseWasi: "La versión WASI incluye una herramienta de línea de comandos para Wasmtime y un paquete para el navegador con una API de JavaScript.",
+    releaseHighlights: "Esta versión mejora la compatibilidad con PHP, añade módulos para IMAP, SQL Server (sqlsrv y pdo_sqlsrv) y MongoDB, y permite medir la cobertura de líneas en PHPUnit con PCOV y Xdebug.",
+    releasePackages: "Hay paquetes nativos y VSIX para macOS arm64, Linux arm64 y Linux x64. Los paquetes WASI están disponibles para Wasmtime y el navegador.",
     releaseDownloads: "Notas de la versión y descargas",
+    releaseInstall: "Instalar y verificar paquetes",
     browserApi: "Documentación de la API del navegador",
     tooling: "Herramientas de desarrollo",
     tools: {
@@ -28,8 +29,8 @@ export default {
       },
       "php-ls": {
         title: "Servidor de lenguaje PHP (php-ls)",
-        description: "Compila el servidor de lenguaje para PHP 8.5 desde el código fuente y conéctalo a tu editor para obtener autocompletado, diagnósticos y navegación a definiciones.",
-        guide: "Configura php-ls en tu editor",
+        description: "Instala el paquete VSIX en tu editor para analizar el código según la versión de PHP, indexar el espacio de trabajo, inferir tipos a partir de PHPDoc, navegar por plantillas y renombrar parámetros en varios archivos.",
+        guide: "Instalar la extensión del editor",
       },
     },
     architecture: "Cómo ejecuta php-rs tu código",

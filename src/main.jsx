@@ -18,22 +18,16 @@ import { releaseVersion } from "./version.js";
 
 const repository = "https://github.com/wudi/php-rs";
 const releaseUrl = `${repository}/releases/tag/${releaseVersion}`;
-const releaseDocs = `${repository}/tree/${releaseVersion}`;
 const releaseGuides = `${repository}/blob/${releaseVersion}/docs`;
 
 const stageIcons = [BracketsCurlyIcon, TreeStructureIcon, CpuIcon];
 const navSections = ["playground", "tooling", "architecture", "extensions", "docs"];
 const developerTools = [
-  { id: "composer", Icon: PackageIcon, commands: "php-rs composer install" },
   {
-    id: "php-ls",
-    Icon: CodeBlockIcon,
-    commands: [
-      "git submodule update --init",
-      "cargo build --release --locked -p php-ls",
-      "target/release/php-ls --stdio",
-    ].join("\n"),
+    id: "composer", Icon: PackageIcon, guidePath: "composer.md",
+    commands: "php-rs composer install",
   },
+  { id: "php-ls", Icon: CodeBlockIcon, guidePath: "php-ls.md#vsix-editor-extension" },
 ];
 const languages = Object.entries(languageNames).map(([value, name]) => ({
   value,
@@ -134,27 +128,28 @@ function App() {
         <section className="release site-width" id="release" aria-labelledby="release-title">
           <div>
             <h2 id="release-title">{site.releaseTitle.replace("{version}", releaseVersion)}</h2>
-            <p>{site.releaseNative}</p>
-            <p>{site.releaseWasi}</p>
+            <p>{site.releaseHighlights}</p>
+            <p>{site.releasePackages}</p>
           </div>
           <div className="release-links">
             <LinkButton variant="secondary" icon={GithubLogoIcon} href={releaseUrl}>{site.releaseDownloads}</LinkButton>
-            <a className="text-link" href={`${releaseDocs}#browser`}>{site.browserApi}</a>
+            <a className="text-link" href={`${releaseGuides}/releases.md`}>{site.releaseInstall}</a>
+            <a className="text-link" href={`${releaseGuides}/wasi.md#run-php-in-a-browser`}>{site.browserApi}</a>
           </div>
         </section>
 
         <section className="tooling site-width" id="tooling" aria-labelledby="tooling-title">
           <h2 id="tooling-title">{site.tooling}</h2>
           <div className="tool-grid">
-            {developerTools.map(({ id, Icon, commands }) => {
+            {developerTools.map(({ id, Icon, commands, guidePath }) => {
               const { title, description, guide } = site.tools[id];
               return (
                 <article key={id} className="stage tool-card">
                   <span className="stage-icon"><Icon size={21} aria-hidden="true" /></span>
                   <h3>{title}</h3>
                   <p>{description}</p>
-                  <pre><code>{commands}</code></pre>
-                  <a className="text-link" href={`${releaseGuides}/${id}.md`}>{guide}</a>
+                  {commands && <pre><code>{commands}</code></pre>}
+                  <a className="text-link" href={`${releaseGuides}/${guidePath}`}>{guide}</a>
                 </article>
               );
             })}
@@ -198,7 +193,7 @@ function App() {
           <div>
             <h2 id="docs-title">{site.docs}</h2>
             <p>{site.docsText}</p>
-            <a className="text-link" href={`${releaseDocs}#build`}>{site.nativeBuild}</a>
+            <a className="text-link" href={`${releaseGuides}/build.md`}>{site.nativeBuild}</a>
           </div>
           <div className="docs-notes">
             <pre><code>php-rs hello.php</code></pre>

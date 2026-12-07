@@ -1,7 +1,7 @@
 export default {
   site: {
     title: "php-rs — Rust로 작성한 PHP 인터프리터",
-    description: "php-rs는 Rust로 작성한 PHP 8.5 인터프리터입니다. 내장 Composer, php-ls 언어 서버, WebAssembly 기반 실행 환경을 제공합니다.",
+    description: "php-rs는 Rust로 작성한 PHP 8.5 인터프리터입니다. 내장 Composer, php-analyzer 언어 서버, WebAssembly 기반 실행 환경을 제공합니다.",
     skip: "본문으로 건너뛰기",
     home: "php-rs 홈",
     navigation: "주 메뉴",
@@ -11,7 +11,7 @@ export default {
     nav: ["실행해 보기", "개발 도구", "아키텍처", "확장 모듈", "문서"],
     badge: "PHP 8.5 인터프리터",
     heading: ["PHP 인터프리터", "", "로 구현"],
-    intro: "php-rs는 내장 Composer와 php-ls 언어 서버를 제공하는 실험용 PHP 인터프리터입니다. WebAssembly로 브라우저에서 PHP를 실행해 보세요.",
+    intro: "php-rs는 내장 Composer와 php-analyzer 언어 서버를 제공하는 실험용 PHP 인터프리터입니다. WebAssembly로 브라우저에서 PHP를 실행해 보세요.",
     tryPlayground: "편집기 사용해 보기",
     readDocs: "문서 읽기",
     releaseTitle: "실험판 {version}",
@@ -27,8 +27,8 @@ export default {
         description: "php-rs의 네이티브 CLI에서 기존 composer.json에 정의된 의존성을 설치하고 업데이트할 수 있습니다.",
         guide: "Composer 가이드 읽기",
       },
-      "php-ls": {
-        title: "PHP 언어 서버(php-ls)",
+      "php-analyzer": {
+        title: "PHP 언어 서버(php-analyzer)",
         description: "편집기에 VSIX를 설치하면 PHP 버전에 맞춘 코드 분석, 작업 영역 인덱싱, PHPDoc 타입 추론, 템플릿 탐색, 여러 파일에 걸친 매개변수 이름 변경을 사용할 수 있습니다.",
         guide: "편집기 확장 설치",
       },

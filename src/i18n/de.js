@@ -1,7 +1,7 @@
 export default {
   site: {
     title: "php-rs — PHP mit Rust",
-    description: "php-rs ist ein in Rust geschriebener PHP-8.5-Interpreter mit integriertem Composer, dem Sprachserver php-ls und einer WebAssembly-Testumgebung.",
+    description: "php-rs ist ein in Rust geschriebener PHP-8.5-Interpreter mit integriertem Composer, dem Sprachserver php-analyzer und einer WebAssembly-Testumgebung.",
     skip: "Zum Inhalt springen",
     home: "php-rs-Startseite",
     navigation: "Hauptnavigation",
@@ -11,7 +11,7 @@ export default {
     nav: ["Ausprobieren", "Werkzeuge", "Architektur", "Erweiterungen", "Dokumentation"],
     badge: "PHP-8.5-Interpreter",
     heading: ["PHP, angetrieben", "von ", "."],
-    intro: "Ein experimenteller PHP-Interpreter mit integriertem Composer und dem Sprachserver php-ls. Probiere PHP mit WebAssembly im Browser aus.",
+    intro: "Ein experimenteller PHP-Interpreter mit integriertem Composer und dem Sprachserver php-analyzer. Probiere PHP mit WebAssembly im Browser aus.",
     tryPlayground: "Editor ausprobieren",
     readDocs: "Dokumentation lesen",
     releaseTitle: "Experimentelle Version {version}",
@@ -27,8 +27,8 @@ export default {
         description: "Installiere und aktualisiere die Abhängigkeiten aus deiner composer.json mit dem nativen php-rs-Kommandozeilenwerkzeug.",
         guide: "Composer-Anleitung lesen",
       },
-      "php-ls": {
-        title: "PHP-Sprachserver (php-ls)",
+      "php-analyzer": {
+        title: "PHP-Sprachserver (php-analyzer)",
         description: "Installiere das VSIX-Paket im Editor für Analysen passend zur PHP-Version, Arbeitsbereichsindizierung, PHPDoc-Typinferenz, Vorlagennavigation und dateiübergreifendes Umbenennen von Parametern.",
         guide: "Editor-Erweiterung installieren",
       },

@@ -1,7 +1,7 @@
 export default {
   site: {
     title: "php-rs — Rust 製の PHP インタープリター",
-    description: "php-rs は Rust で実装された PHP 8.5 インタープリターです。組み込み Composer、言語サーバー php-ls、WebAssembly を使った実行環境を提供します。",
+    description: "php-rs は Rust で実装された PHP 8.5 インタープリターです。組み込み Composer、言語サーバー php-analyzer、WebAssembly を使った実行環境を提供します。",
     skip: "本文へ移動",
     home: "php-rs ホーム",
     navigation: "メインナビゲーション",
@@ -11,7 +11,7 @@ export default {
     nav: ["試す", "開発ツール", "構成", "拡張モジュール", "ドキュメント"],
     badge: "PHP 8.5 インタープリター",
     heading: ["PHP を実行する", "エンジンは ", " 製。"],
-    intro: "php-rs は Composer を内蔵し、言語サーバー php-ls を備えた実験的な PHP インタープリターです。WebAssembly を使ってブラウザーで PHP を試せます。",
+    intro: "php-rs は Composer を内蔵し、言語サーバー php-analyzer を備えた実験的な PHP インタープリターです。WebAssembly を使ってブラウザーで PHP を試せます。",
     tryPlayground: "エディターを試す",
     readDocs: "ドキュメントを読む",
     releaseTitle: "実験版 {version}",
@@ -27,8 +27,8 @@ export default {
         description: "php-rs のネイティブ CLI から、既存の composer.json に基づいて依存パッケージをインストール、更新できます。",
         guide: "Composer のガイドを読む",
       },
-      "php-ls": {
-        title: "PHP 言語サーバー（php-ls）",
+      "php-analyzer": {
+        title: "PHP 言語サーバー（php-analyzer）",
         description: "エディターに VSIX をインストールすると、PHP バージョンに応じた解析、ワークスペースのインデックス作成、PHPDoc からの型推論、テンプレート間の移動、複数ファイルにまたがるパラメーター名の変更が使えます。",
         guide: "エディター拡張機能をインストール",
       },

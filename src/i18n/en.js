@@ -1,7 +1,7 @@
 export default {
   site: {
     title: "php-rs — PHP, powered by Rust",
-    description: "php-rs is a PHP 8.5 interpreter written in Rust, with built-in Composer, the php-ls language server, and a WebAssembly playground.",
+    description: "php-rs is a PHP 8.5 interpreter written in Rust, with built-in Composer, the php-analyzer language server, and a WebAssembly playground.",
     skip: "Skip to content",
     home: "php-rs home",
     navigation: "Main navigation",
@@ -11,7 +11,7 @@ export default {
     nav: ["Playground", "Developer tools", "Architecture", "Extensions", "Docs"],
     badge: "PHP 8.5 interpreter",
     heading: ["PHP, powered", "by ", "."],
-    intro: "An experimental PHP interpreter with built-in Composer and the php-ls language server. Try PHP in your browser with WebAssembly.",
+    intro: "An experimental PHP interpreter with built-in Composer and the php-analyzer language server. Try PHP in your browser with WebAssembly.",
     tryPlayground: "Try the Playground",
     readDocs: "Read the docs",
     releaseTitle: "{version} experimental release",
@@ -27,8 +27,8 @@ export default {
         description: "Install and update dependencies from your existing composer.json with the native php-rs CLI.",
         guide: "Read the Composer guide",
       },
-      "php-ls": {
-        title: "PHP language server (php-ls)",
+      "php-analyzer": {
+        title: "PHP language server (php-analyzer)",
         description: "Install the VSIX in your editor to get PHP version-aware analysis, workspace indexing, PHPDoc inference, template navigation, and cross-file parameter renaming.",
         guide: "Install the editor extension",
       },

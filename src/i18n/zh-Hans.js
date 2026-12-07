@@ -1,7 +1,7 @@
 export default {
   site: {
     title: "php-rs — 用 Rust 编写的 PHP 解释器",
-    description: "php-rs 是用 Rust 编写的 PHP 8.5 解释器，内置 Composer，并提供 php-ls 语言服务器和 WebAssembly 在线运行环境。",
+    description: "php-rs 是用 Rust 编写的 PHP 8.5 解释器，内置 Composer，并提供 php-analyzer 语言服务器和 WebAssembly 在线运行环境。",
     skip: "跳转到正文",
     home: "php-rs 首页",
     navigation: "主导航",
@@ -11,7 +11,7 @@ export default {
     nav: ["在线试用", "开发工具", "引擎架构", "扩展模块", "文档"],
     badge: "PHP 8.5 解释器",
     heading: ["PHP 解释器", "用 ", " 编写"],
-    intro: "php-rs 是实验性 PHP 解释器，内置 Composer，并提供 php-ls 语言服务器。你可以借助 WebAssembly 在浏览器中运行 PHP。",
+    intro: "php-rs 是实验性 PHP 解释器，内置 Composer，并提供 php-analyzer 语言服务器。你可以借助 WebAssembly 在浏览器中运行 PHP。",
     tryPlayground: "试用编辑器",
     readDocs: "阅读文档",
     releaseTitle: "{version} 实验版",
@@ -27,8 +27,8 @@ export default {
         description: "使用 php-rs 原生命令行工具，直接根据项目现有的 composer.json 安装和更新依赖。",
         guide: "阅读 Composer 使用指南",
       },
-      "php-ls": {
-        title: "PHP 语言服务器（php-ls）",
+      "php-analyzer": {
+        title: "PHP 语言服务器（php-analyzer）",
         description: "在编辑器中安装 VSIX 扩展后，即可使用按 PHP 版本分析代码、工作区索引、PHPDoc 类型推断、模板导航和跨文件参数重命名。",
         guide: "安装编辑器扩展",
       },

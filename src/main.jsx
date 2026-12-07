@@ -24,10 +24,13 @@ const stageIcons = [BracketsCurlyIcon, TreeStructureIcon, CpuIcon];
 const navSections = ["playground", "tooling", "architecture", "extensions", "docs"];
 const developerTools = [
   {
-    id: "composer", Icon: PackageIcon, guidePath: "composer.md",
+    id: "composer", Icon: PackageIcon, guideUrl: `${releaseGuides}/composer.md`,
     commands: "php-rs composer install",
   },
-  { id: "php-ls", Icon: CodeBlockIcon, guidePath: "php-ls.md#vsix-editor-extension" },
+  {
+    id: "php-analyzer", Icon: CodeBlockIcon,
+    guideUrl: `${repository}/blob/master/docs/php-analyzer.md#vsix-editor-extension`,
+  },
 ];
 const languages = Object.entries(languageNames).map(([value, name]) => ({
   value,
@@ -141,7 +144,7 @@ function App() {
         <section className="tooling site-width" id="tooling" aria-labelledby="tooling-title">
           <h2 id="tooling-title">{site.tooling}</h2>
           <div className="tool-grid">
-            {developerTools.map(({ id, Icon, commands, guidePath }) => {
+            {developerTools.map(({ id, Icon, commands, guideUrl }) => {
               const { title, description, guide } = site.tools[id];
               return (
                 <article key={id} className="stage tool-card">
@@ -149,7 +152,7 @@ function App() {
                   <h3>{title}</h3>
                   <p>{description}</p>
                   {commands && <pre><code>{commands}</code></pre>}
-                  <a className="text-link" href={`${releaseGuides}/${guidePath}`}>{guide}</a>
+                  <a className="text-link" href={guideUrl}>{guide}</a>
                 </article>
               );
             })}

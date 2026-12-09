@@ -30,7 +30,7 @@ const developerTools = [
   },
   {
     id: "php-analyzer", Icon: CodeBlockIcon,
-    guideUrl: `${repository}/blob/master/docs/php-analyzer.md#vsix-editor-extension`,
+    guideUrl: `${releaseGuides}/php-analyzer.md#vsix-editor-extension`,
   },
 ];
 const languages = Object.entries(languageNames).map(([value, name]) => ({

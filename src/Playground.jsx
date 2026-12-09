@@ -122,7 +122,7 @@ export function Playground({ inputRef, locale, copy }) {
       worker.onerror = (event) => {
         if (runtime.current === session) fail("workerFailed", event.message);
       };
-      session.timer = setTimeout(() => fail("downloadTimeout"), 30_000);
+      session.timer = setTimeout(() => fail("downloadTimeout"), 120_000);
       worker.postMessage({ type: "load" });
     } catch (error) {
       fail("workerFailed", error.message);

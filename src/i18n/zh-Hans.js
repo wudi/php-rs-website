@@ -31,6 +31,8 @@ export default {
         title: "PHP 语言服务器（php-analyzer）",
         description: "在编辑器中安装 VSIX 扩展后，即可使用按 PHP 版本分析代码、工作区索引、PHPDoc 类型推断、模板导航和跨文件参数重命名。",
         guide: "安装编辑器扩展",
+        demoTitle: "php-analyzer 终端演示",
+        demoLink: "在 asciinema 上观看",
       },
     },
     architecture: "php-rs 如何运行代码",

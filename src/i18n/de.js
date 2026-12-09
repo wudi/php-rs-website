@@ -31,6 +31,8 @@ export default {
         title: "PHP-Sprachserver (php-analyzer)",
         description: "Installiere das VSIX-Paket im Editor für Analysen passend zur PHP-Version, Arbeitsbereichsindizierung, PHPDoc-Typinferenz, Vorlagennavigation und dateiübergreifendes Umbenennen von Parametern.",
         guide: "Editor-Erweiterung installieren",
+        demoTitle: "Terminal-Demo für php-analyzer",
+        demoLink: "Auf asciinema ansehen",
       },
     },
     architecture: "So führt php-rs deinen Code aus",

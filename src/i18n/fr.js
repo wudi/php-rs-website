@@ -31,6 +31,8 @@ export default {
         title: "Serveur de langage PHP (php-analyzer)",
         description: "Installez le paquet VSIX dans votre éditeur pour analyser le code selon la version de PHP, indexer l’espace de travail, inférer les types à partir de PHPDoc, naviguer dans les modèles et renommer des paramètres dans plusieurs fichiers.",
         guide: "Installer l’extension de l’éditeur",
+        demoTitle: "Démo de php-analyzer dans le terminal",
+        demoLink: "Voir sur asciinema",
       },
     },
     architecture: "Comment php-rs exécute votre code",

@@ -31,6 +31,8 @@ export default {
         title: "PHP 언어 서버(php-analyzer)",
         description: "편집기에 VSIX를 설치하면 PHP 버전에 맞춘 코드 분석, 작업 영역 인덱싱, PHPDoc 타입 추론, 템플릿 탐색, 여러 파일에 걸친 매개변수 이름 변경을 사용할 수 있습니다.",
         guide: "편집기 확장 설치",
+        demoTitle: "php-analyzer 터미널 데모",
+        demoLink: "asciinema에서 보기",
       },
     },
     architecture: "php-rs가 코드를 실행하는 방식",

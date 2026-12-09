@@ -31,6 +31,8 @@ export default {
         title: "PHP 言語サーバー（php-analyzer）",
         description: "エディターに VSIX をインストールすると、PHP バージョンに応じた解析、ワークスペースのインデックス作成、PHPDoc からの型推論、テンプレート間の移動、複数ファイルにまたがるパラメーター名の変更が使えます。",
         guide: "エディター拡張機能をインストール",
+        demoTitle: "php-analyzer のターミナルデモ",
+        demoLink: "asciinema で見る",
       },
     },
     architecture: "php-rs がコードを実行する仕組み",

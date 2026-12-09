@@ -31,6 +31,8 @@ export default {
         title: "PHP language server (php-analyzer)",
         description: "Install the VSIX in your editor to get PHP version-aware analysis, workspace indexing, PHPDoc inference, template navigation, and cross-file parameter renaming.",
         guide: "Install the editor extension",
+        demoTitle: "php-analyzer terminal demo",
+        demoLink: "Watch on asciinema",
       },
     },
     architecture: "How php-rs runs your code",

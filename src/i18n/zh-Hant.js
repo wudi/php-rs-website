@@ -31,6 +31,8 @@ export default {
         title: "PHP 語言伺服器（php-analyzer）",
         description: "在編輯器中安裝 VSIX 擴充套件後，即可依 PHP 版本分析程式碼，並使用工作區索引、PHPDoc 型別推斷、範本導覽和跨檔案參數重新命名。",
         guide: "安裝編輯器擴充套件",
+        demoTitle: "php-analyzer 終端機示範",
+        demoLink: "在 asciinema 上觀看",
       },
     },
     architecture: "php-rs 如何執行程式碼",

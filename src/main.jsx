@@ -19,6 +19,7 @@ import { releaseVersion } from "./version.js";
 const repository = "https://github.com/wudi/php-rs";
 const releaseUrl = `${repository}/releases/tag/${releaseVersion}`;
 const releaseGuides = `${repository}/blob/${releaseVersion}/docs`;
+const analyzerDemoUrl = "https://asciinema.org/a/1275980";
 
 const stageIcons = [BracketsCurlyIcon, TreeStructureIcon, CpuIcon];
 const navSections = ["playground", "tooling", "architecture", "extensions", "docs"];
@@ -157,6 +158,18 @@ function App() {
               );
             })}
           </div>
+          <section className="analyzer-demo" id="php-analyzer-demo" aria-labelledby="analyzer-demo-title">
+            <div className="analyzer-demo-header">
+              <h3 id="analyzer-demo-title">{site.tools["php-analyzer"].demoTitle}</h3>
+              <a className="text-link" href={analyzerDemoUrl}>{site.tools["php-analyzer"].demoLink}</a>
+            </div>
+            <iframe
+              src={`${analyzerDemoUrl}/iframe?fit=both`}
+              title={site.tools["php-analyzer"].demoTitle}
+              loading="lazy"
+              allowFullScreen
+            />
+          </section>
         </section>
 
         <section className="architecture site-width" id="architecture" aria-labelledby="architecture-title">

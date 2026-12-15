@@ -15,7 +15,7 @@ export default {
     tryPlayground: "편집기 사용해 보기",
     readDocs: "문서 읽기",
     releaseTitle: "실험판 {version}",
-    releaseHighlights: "VS Code와 Cursor용 PHP-Analyzer 확장을 php-rs 이름으로 배포합니다. 이번 릴리스는 파싱 속도를 높이고 선택적 네이티브 JIT의 정수·불리언 코드 지원을 확대하며, 제너레이터와 참조를 포함한 배열의 호환성을 개선합니다.",
+    releaseHighlights: "이번 릴리스는 파일 캐시와 시작 프리로딩을 지원하는 Zend OPcache 확장을 구현하고, 디스패치 및 호출 프레임 오버헤드를 줄인 바이트코드 인터프리터로 통합했으며, macOS와 Linux(arm64·x86_64) 전반에서 OOM 회계·처리를 포함한 PHP 8.5 호환성을 크게 개선했습니다.",
     releasePackages: "macOS arm64, Linux arm64, Linux x64용 네이티브 및 VSIX 패키지를 제공합니다. WASI 패키지는 Wasmtime과 브라우저에서 사용할 수 있습니다.",
     releaseDownloads: "릴리스 노트 및 다운로드",
     releaseInstall: "패키지 설치 및 검증",

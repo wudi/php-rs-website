@@ -15,7 +15,7 @@ export default {
     tryPlayground: "Prueba el editor",
     readDocs: "Lee la documentación",
     releaseTitle: "Versión experimental {version}",
-    releaseHighlights: "La extensión PHP-Analyzer para VS Code y Cursor se publica con el nombre php-rs. Esta versión acelera el análisis sintáctico, amplía el JIT nativo opcional para código con enteros y booleanos, y mejora la compatibilidad de los generadores y de los arrays con referencias.",
+    releaseHighlights: "Esta versión implementa la extensión Zend OPcache con caché en archivos y precarga al inicio, consolida la interpretación de bytecode con menor sobrecarga de despacho y marcos de llamada, y amplía la compatibilidad con PHP 8.5 en macOS y Linux (arm64 y x86_64), incluyendo la contabilidad y gestión de OOM.",
     releasePackages: "Hay paquetes nativos y VSIX para macOS arm64, Linux arm64 y Linux x64. Los paquetes WASI están disponibles para Wasmtime y el navegador.",
     releaseDownloads: "Notas de la versión y descargas",
     releaseInstall: "Instalar y verificar paquetes",

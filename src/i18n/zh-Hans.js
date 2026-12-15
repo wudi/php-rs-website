@@ -15,7 +15,7 @@ export default {
     tryPlayground: "试用编辑器",
     readDocs: "阅读文档",
     releaseTitle: "{version} 实验版",
-    releaseHighlights: "VS Code 和 Cursor 扩展现以 PHP-Analyzer 为名，由 php-rs 发布。本版加快了语法分析，扩展了可选原生 JIT 对整数和布尔代码的支持，并改善了生成器及含引用数组的 PHP 兼容性。",
+    releaseHighlights: "本版实现了 Zend OPcache 扩展（含文件缓存与启动预加载），整合字节码解释执行并降低了分发与调用栈帧开销，同时在 macOS 及 Linux（arm64 与 x86_64）上大幅提升了 PHP 8.5 兼容性与内存耗尽（OOM）处理能力。",
     releasePackages: "macOS arm64、Linux arm64 和 Linux x64 均提供原生发行包和 VSIX 扩展包。WASI 发行包可用于 Wasmtime 和浏览器。",
     releaseDownloads: "发行说明与下载",
     releaseInstall: "安装并校验发行包",

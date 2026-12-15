@@ -15,7 +15,7 @@ export default {
     tryPlayground: "Try the Playground",
     readDocs: "Read the docs",
     releaseTitle: "{version} experimental release",
-    releaseHighlights: "PHP-Analyzer ships under the php-rs publisher for VS Code and Cursor. This release speeds up parsing, expands the optional native JIT for integer and boolean code, and improves compatibility for generators and arrays with references.",
+    releaseHighlights: "This release implements the Zend OPcache extension with file caching and startup preloading, consolidates bytecode interpretation with lower dispatch and call-frame overhead, and broadens PHP 8.5 compatibility across macOS and Linux (arm64 and x86_64) including OOM accounting and handling.",
     releasePackages: "Native and VSIX packages are available for macOS arm64, Linux arm64, and Linux x64. WASI packages are available for Wasmtime and the browser.",
     releaseDownloads: "Release notes and downloads",
     releaseInstall: "Install and verify packages",

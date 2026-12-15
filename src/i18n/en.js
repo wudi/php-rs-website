@@ -15,7 +15,7 @@ export default {
     tryPlayground: "Try the Playground",
     readDocs: "Read the docs",
     releaseTitle: "{version} experimental release",
-    releaseHighlights: "This release implements the Zend OPcache extension with file caching and startup preloading, consolidates bytecode interpretation with lower dispatch and call-frame overhead, and broadens PHP 8.5 compatibility across macOS and Linux (arm64 and x86_64) including OOM accounting and handling.",
+    releaseHighlights: "This release implements the OPcache extension with file caching and startup preloading, consolidates bytecode interpretation with lower dispatch and call-frame overhead, and broadens PHP 8.5 compatibility across macOS and Linux (arm64 and x86_64) including OOM accounting and handling.",
     releasePackages: "Native and VSIX packages are available for macOS arm64, Linux arm64, and Linux x64. WASI packages are available for Wasmtime and the browser.",
     releaseDownloads: "Release notes and downloads",
     releaseInstall: "Install and verify packages",

@@ -9,7 +9,7 @@ export const defaultExtensions = [
   "readline", "Reflection", "session", "shmop", "SimpleXML", "snmp", "soap",
   "sockets", "sodium", "SPL", "sqlite3", "standard", "sysvmsg", "sysvsem",
   "sysvshm", "tidy", "tokenizer", "uri", "xml", "xmlreader", "xmlwriter",
-  "xsl", "Zend OPcache", "zip", "zlib",
+  "xsl", "OPcache", "zip", "zlib",
 ];
 
 export const optionalExtensions = [

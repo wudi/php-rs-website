@@ -15,7 +15,7 @@ export default {
     tryPlayground: "エディターを試す",
     readDocs: "ドキュメントを読む",
     releaseTitle: "実験版 {version}",
-    releaseHighlights: "このリリースでは、ファイルキャッシュと起動時プリロードを備えた Zend OPcache 拡張を実装し、ディスパッチとコールフレームのオーバーヘッドを抑えたバイトコード解釈に統合しました。また、macOS と Linux（arm64・x86_64）全体で OOM 会計と処理を含む PHP 8.5 互換性を大幅に向上させています。",
+    releaseHighlights: "このリリースでは、ファイルキャッシュと起動時プリロードを備えた OPcache 拡張を実装し、ディスパッチとコールフレームのオーバーヘッドを抑えたバイトコード解釈に統合しました。また、macOS と Linux（arm64・x86_64）全体で OOM 会計と処理を含む PHP 8.5 互換性を大幅に向上させています。",
     releasePackages: "macOS arm64、Linux arm64、Linux x64 向けにネイティブパッケージと VSIX パッケージを提供しています。Wasmtime とブラウザー向けの WASI パッケージもあります。",
     releaseDownloads: "リリースノートとダウンロード",
     releaseInstall: "パッケージのインストールと検証",

@@ -15,7 +15,7 @@ export default {
     tryPlayground: "Essayer l’éditeur",
     readDocs: "Lire la documentation",
     releaseTitle: "Version expérimentale {version}",
-    releaseHighlights: "Cette version implémente l’extension Zend OPcache avec cache sur fichiers et préchargement au démarrage, consolide l’interprétation du bytecode en réduisant la surcharge de répartition et des cadres d’appel, et étend la compatibilité PHP 8.5 sur macOS et Linux (arm64 et x86_64), y compris la comptabilité et la gestion des OOM.",
+    releaseHighlights: "Cette version implémente l’extension OPcache avec cache sur fichiers et préchargement au démarrage, consolide l’interprétation du bytecode en réduisant la surcharge de répartition et des cadres d’appel, et étend la compatibilité PHP 8.5 sur macOS et Linux (arm64 et x86_64), y compris la comptabilité et la gestion des OOM.",
     releasePackages: "Les paquets natifs et VSIX sont disponibles pour macOS arm64, Linux arm64 et Linux x64. Les paquets WASI sont disponibles pour Wasmtime et le navigateur.",
     releaseDownloads: "Notes de version et téléchargements",
     releaseInstall: "Installer et vérifier les paquets",

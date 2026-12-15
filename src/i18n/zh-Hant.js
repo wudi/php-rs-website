@@ -15,7 +15,7 @@ export default {
     tryPlayground: "試用編輯器",
     readDocs: "閱讀文件",
     releaseTitle: "{version} 實驗版",
-    releaseHighlights: "此版本實作了 Zend OPcache 擴充套件（含檔案快取與啟動預載），整合位元組碼直譯執行並降低派發與呼叫堆疊框架開銷，同時在 macOS 及 Linux（arm64 與 x86_64）上大幅提升 PHP 8.5 相容性與記憶體耗盡（OOM）處理能力。",
+    releaseHighlights: "此版本實作了 OPcache 擴充套件（含檔案快取與啟動預載），整合位元組碼直譯執行並降低派發與呼叫堆疊框架開銷，同時在 macOS 及 Linux（arm64 與 x86_64）上大幅提升 PHP 8.5 相容性與記憶體耗盡（OOM）處理能力。",
     releasePackages: "macOS arm64、Linux arm64 和 Linux x64 均提供原生發行套件和 VSIX 擴充套件。WASI 發行套件可用於 Wasmtime 和瀏覽器。",
     releaseDownloads: "發行說明與下載",
     releaseInstall: "安裝並驗證發行套件",
